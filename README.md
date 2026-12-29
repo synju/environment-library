@@ -24,6 +24,7 @@ Any change to a prefab changes the places that use it.
 | Key | Says |
 |---|---|
 | `name`, `about` | Its name in SimLAB, and one line about it |
+| `hills` | The hills around it, unless somebody chooses others: `"off"`, `"low"` or `"high"`. Left out: off |
 | `seed` | The word before the number in the dice. Left out: the name and a space |
 | `[open]` `building` | The prefab of the building |
 | `[open]` `before_the_door` | m from the door to the middle of the place, where runs start |

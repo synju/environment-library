@@ -1,0 +1,18 @@
+format = 1
+name = "Metal rack with supplies"
+
+[[put]]
+model = "Metal rack"
+rule = "against wall"
+corner = 0.4
+as = "rack"
+
+[[then]]
+rule = "fill"
+on = "rack"
+models = ["Cardboard box", "Cardboard box", "Cardboard box", "Crate", "Crate", "Toolbox", "Paint tins", "Paint tins", "Bucket",
+          "Bottle", "Jar", "Power tools"]
+many = "floor(12 + 14 * mess)"
+face = ["Cardboard box", "Crate", "Toolbox"]
+low = ["Crate", "Toolbox", "Bucket", "Power tools"]     # heavy things go on the lower shelves
+high = ["Jar", "Bottle", "Mug", "Hand tools"]           # light ones on the upper ones

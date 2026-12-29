@@ -1,0 +1,35 @@
+format = 1
+name = "Workbench with tools"
+
+[[put]]
+model = "Workbench"
+rule = "against wall"
+tries = 90
+as = "bench"
+
+[[then]]                      # a board with tools above it
+model = "Tool board"
+rule = "hang"
+height = [1.9, 2.1]
+over = "bench"
+tries = 30
+
+[[then]]                      # power for the tools
+model = "Wall socket"
+rule = "hang"
+height = [1.0, 1.25]
+over = "bench"
+spread = 0.9
+tries = 20
+
+[[then]]
+prefab = "on-a-workbench"
+on = "bench"
+
+[[then]]                      # pulled up, or pushed back a little
+model = "Stool"
+rule = "on floor"
+near = "bench"
+ahead = 0.55
+tries = 40
+in_the_way = true

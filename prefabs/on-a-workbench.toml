@@ -1,0 +1,16 @@
+format = 1
+name = "Things on a workbench"
+
+[[put]]
+model = "Desk lamp"
+rule = "on top"
+on = "host"
+tries = 60
+
+[[put]]
+rule = "fill"
+on = "host"
+models = ["Hand tools", "Hand tools", "Hand tools", "Hand tools", "Power tools", "Power tools", "Power tools", "Mug", "Bottle",
+          "Bottle", "Jar", "Jar", "Paint tins", "Toolbox", "Drink can", "Cup"]
+many = "floor(9 + 12 * mess)"
+face = ["Toolbox"]            # these look to the front

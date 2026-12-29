@@ -1,0 +1,166 @@
+format = 1
+name = "workshop"             # what the map calls it
+colour = [100, 160, 228]      # on the map
+
+# ---- large things: the ways between them stay open
+
+[[put]]
+prefab = "workbench"
+many = "2 + (space > 22)"
+
+[[put]]
+prefab = "rack"
+many = 2
+
+[[put]]
+model = "Filing cabinet"
+many = "one_of(1, 2)"
+corner = 0.5
+as = "cabinet"
+
+[[put]]
+model = "Ladder"
+when = "chance(0.8)"
+corner = 0.5
+
+# ---- on the walls
+
+[[then]]
+model = "Clock"
+rule = "hang"
+height = ["ceiling - 0.55", "ceiling - 0.35"]
+
+[[then]]
+model = "Wall shelf"
+rule = "hang"
+height = [1.45, 1.75]
+many = "one_of(1, 2)"
+as = "shelf"
+
+[[then]]
+model = "Wall socket"
+rule = "hang"
+height = [0.3, 0.45]
+many = "one_of(1, 2)"
+
+[[then]]
+model = "Vent"
+rule = "hang"
+height = ["ceiling - 0.45", "ceiling - 0.3"]
+
+[[then]]
+model = "Whiteboard"
+rule = "hang"
+height = [1.5, 1.65]
+when = "chance(0.35)"
+
+# ---- on top of things
+
+[[then]]
+rule = "fill"
+each = "shelf"
+on = "shelf"
+models = ["Jar", "Jar", "Bottle", "Paint tins", "Mug", "Hand tools"]
+many = "floor(5 + 6 * mess)"
+
+[[then]]
+rule = "fill"
+each = "cabinet"
+on = "cabinet"
+models = ["Cardboard box", "Mug", "Toolbox", "Desk lamp", "Bottle", "Power tools"]
+many = "floor(2 + 3 * mess)"
+face = ["Cardboard box", "Toolbox"]
+
+# ---- under the ceiling and on the floor
+
+[[then]]
+model = "Hanging cable"
+rule = "from ceiling"
+many = "one_of(1, 2)"
+
+[[then]]
+model = "Mat"
+rule = "on floor"
+when = "chance(0.75)"
+edge = 0
+in_the_way = true
+
+[[then]]
+model = "Bin"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+many = "round(2 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+model = "Toolbox"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+many = "round(2 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+model = "Crate"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+many = "round(3 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+as = "crate"
+
+[[then]]                      # more boxes on the first two crates
+rule = "fill"
+each = "crate"
+first = 2
+on = "crate"
+models = ["Cardboard box", "Cardboard box", "Toolbox", "Paint tins"]
+many = 3
+face = ["Cardboard box", "Toolbox"]
+
+[[then]]
+model = "Cardboard box"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+many = "round(4 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+model = "Bucket"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+many = "round(2 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+model = "Paint tins"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+many = "round((0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+model = "Floor cable"
+rule = "on floor"
+many = "round(1.5 * mess * between(0.6, 1.4))"
+in_the_way = true
+
+[[then]]                      # litter
+model = "Loose paper"
+rule = "on floor"
+edge = 0.3
+many = "round(1.5 * mess * between(0.3, 1.5))"
+in_the_way = true
+loose = true
+
+[[then]]
+model = "Drink can"
+rule = "on floor"
+edge = 0.3
+many = "round(1.5 * mess * between(0.3, 1.5))"
+in_the_way = true
+loose = true

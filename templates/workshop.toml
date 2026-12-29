@@ -1,0 +1,12 @@
+format = 1
+name = "workshop"
+about = "A single workshop on open land."
+
+[open]                        # no road: one building on grass
+building = "workshop"
+before_the_door = 5           # m from the door to the middle of the place, where runs start
+around = 12                   # m of open grass
+ground = ["scan", ["yard_grass", 1.2], {}]
+
+[forest]
+trees = "usual"

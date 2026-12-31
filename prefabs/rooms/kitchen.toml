@@ -1,0 +1,252 @@
+format = 1
+name = "kitchen"               # what the map calls it
+colour = [235, 164, 80]       # on the map
+
+[room]
+walls = [1, 3, 5, 11, 11, 11] # one of these, 11 are tiles
+floors = [9, 9, 7, 2]         # and one of these
+door = 0.55                   # how often there is a door to it
+
+# ---- under the ceiling, before all else
+
+[[overhead]]
+prefab = "lamps"
+
+# ---- large things: the ways between them stay open
+
+[[put]]                       # the smallest one last
+model = "Kitchen counter"
+when = "space > 6"
+try = ["shuffled(0, 1, 3, 4, 5)", 2]
+corner = 0.6
+tries = 40
+as = "counter"
+
+[[put]]                       # leave space for a fridge
+model = "Kitchen counter"
+when = "space <= 6"
+try = ["shuffled(2, 3, 4)"]
+corner = 0.6
+tries = 40
+as = "counter"
+
+[[put]]
+model = "Fridge"
+beside = "counter"
+try = ["shuffled(0, 2, 3) if chance(0.8)", 1, 4]
+spread = 1.9
+tries = 90
+or = [{ beside = "", corner = 0.7, spread = 0.5, tries = 30 }]
+as = "fridge"
+
+[[put]]
+model = "Fridge"
+when = "counter == 0"
+try = ["shuffled(0, 2, 3) if chance(0.8)", 1, 4]
+corner = 0.7
+tries = 30
+as = "fridge"
+
+[[put]]
+model = "Table"
+when = "space > 4.6"
+try = ["shuffled(0, 1, 2, 3, 4)"]
+front = 0.6
+corner = 0.3
+tries = 40
+as = "table"
+
+# ---- on the walls
+
+[[then]]                      # where one comes in
+model = "Light switch"
+rule = "by a door"
+height = [1.2, 1.25]
+tries = 12
+
+[[then]]
+set = "cupboards"
+when = "counter > 0"
+to = "one_of(1, 2)"
+
+[[then]]                      # 2 and 5 are low ones
+set = "low"
+to = 'variant("counter") == 2 or variant("counter") == 5'
+
+[[then]]
+model = "Wall cupboard"
+rule = "hang"
+over = "counter"
+when = "not low"
+many = "cupboards"
+variant = "below(4)"
+height = [1.42, 1.52]
+spread = 0.7
+tries = 60
+
+[[then]]
+model = "Wall cupboard"
+rule = "hang"
+over = "counter"
+when = "low"
+many = "cupboards"
+height = [1.42, 1.52]
+spread = 0.7
+tries = 60
+
+[[then]]
+model = "Wall socket"
+rule = "hang"
+over = "counter"
+height = [1.12, 1.25]
+spread = 0.9
+tries = 30
+
+[[then]]
+model = "Towel"
+rule = "hang"
+over = "counter"
+height = [1.25, 1.4]
+spread = 1.5
+tries = 60
+or = [{ over = "", height = [1.3, 1.5], spread = 0.3, tries = 50 }]
+
+[[then]]
+model = "Clock"
+rule = "hang"
+height = ["ceiling - 0.55", "ceiling - 0.35"]
+
+[[then]]                      # all four are thrown so that old places stay
+set = "unused"
+to = "one_of(1, 2)"
+
+[[then]]
+set = "unused"
+to = "one_of(1, 2)"
+
+[[then]]                      # so many shelves
+set = "shelves"
+to = "one_of(0, 1)"
+
+[[then]]
+set = "unused"
+to = "one_of(0, 0, 1)"
+
+[[then]]
+model = "Wall shelf"
+rule = "hang"
+many = "shelves"
+height = [1.45, 1.75]
+as = "shelf"
+
+[[then]]
+model = "Wall socket"
+rule = "hang"
+many = "one_of(0, 1)"
+height = [0.3, 0.45]
+
+[[then]]
+model = "Vent"
+rule = "hang"
+height = ["ceiling - 0.45", "ceiling - 0.3"]
+
+# ---- on top of things
+
+[[then]]
+model = "Kettle"
+rule = "on top"
+on = "counter"
+tries = 80
+
+[[then]]
+model = "Microwave"
+rule = "on top"
+on = "counter"
+when = "chance(0.85)"
+face = true
+tries = 80
+or = [{ on = "fridge", tries = 40 }]
+
+[[then]]
+rule = "fill"
+on = "counter"
+models = ["Dishes", "Dishes", "Dishes", "Dishes", "Kitchen item", "Kitchen item", "Kitchen item", "Kitchen item", "Mug",
+          "Mug", "Bottle"]
+many = "floor(6 + 9 * mess)"
+face = ["Kitchen item", "Dishes"]
+
+[[then]]
+rule = "fill"
+on = "fridge"
+models = ["Kitchen item", "Cardboard box", "Bottle"]
+many = "floor(1 + 2 * mess)"
+face = ["Kitchen item", "Cardboard box"]
+
+[[then]]
+model = "Chair"
+rule = "seat"
+near = "table"
+many = "one_of(2, 3, 4)"
+seats = [["front", "-0.28 * between(0.8, 1.2)"], ["front", "0.28 * between(0.8, 1.2)"], ["right", 0], ["left", 0]]
+
+[[then]]
+rule = "fill"
+on = "table"
+models = ["Dishes", "Dishes", "Mug", "Mug", "Kitchen item", "Papers", "Bottle", "Drink can", "Cup", "Packet"]
+many = "floor(3 + 6 * mess)"
+face = ["Kitchen item", "Papers"]
+
+[[then]]
+model = "Chair"
+rule = "by a wall"
+when = "table == 0"
+corner = 0.5
+tries = 40
+
+[[then]]
+rule = "fill"
+each = "shelf"
+on = "shelf"
+models = ["Kitchen item", "Dishes", "Mug", "Jar"]
+many = "floor(3 + 4 * mess)"
+face = ["Kitchen item"]
+
+# ---- on the floor
+
+[[then]]
+model = "Mat"
+rule = "on floor"
+when = "chance(0.5)"
+edge = 0
+tries = 30
+in_the_way = true
+
+[[then]]
+model = "Mop"
+rule = "by a wall"
+when = "chance(0.35)"
+variant = "below(3)"
+corner = 0.8
+tries = 40
+
+[[then]]
+prefab = "litter"
+many = "round(1.2 * mess * between(0.3, 1.5))"
+
+[[then]]
+model = "Bin"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+tries = 40
+anywhere = 0.13
+many = "round(1.5 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+prefab = "cardboard-box"
+many = "round(0.8 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+
+[[then]]
+prefab = "crate"
+many = "round(0.5 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"

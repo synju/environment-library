@@ -1,0 +1,44 @@
+format = 1
+name = "One piece of litter"
+
+[[put]]                       # cans and paper come twice as often
+set = "what"
+to = "below(6)"
+
+[[put]]
+model = "Drink can"
+rule = "on floor"
+when = "what <= 1"
+variant = "one_of(3, 4, 4, 0, 2)"
+edge = 0.3
+tries = 30
+in_the_way = true
+loose = true
+
+[[put]]
+model = "Loose paper"
+rule = "on floor"
+when = "what == 2 or what == 3"
+edge = 0.3
+tries = 30
+in_the_way = true
+loose = true
+
+[[put]]
+model = "Packet"
+rule = "on floor"
+when = "what == 4"
+edge = 0.3
+tries = 30
+in_the_way = true
+loose = true
+
+[[put]]
+model = "Cup"
+rule = "on floor"
+when = "what == 5"
+variant = "one_of(2, 3, 0)"
+edge = 0.3
+tries = 30
+in_the_way = true
+loose = true

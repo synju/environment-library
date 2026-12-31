@@ -1,0 +1,168 @@
+format = 1
+name = "bathroom"              # what the map calls it
+colour = [96, 190, 180]       # on the map
+
+[room]
+walls = [10, 10, 11, 11, 11, 5]    # one of these: 10 and 11 are tiles
+floors = [9, 9, 7, 2]         # and one of these
+windows = "small"             # high up, and it has no blinds
+small = true                  # it needs less space than other rooms
+door = 1                      # there is always a door to it
+doors = [5, 5, 0, 1, 2, 4, 6] # one of these shapes
+opens = "out"                 # there is no space for it inside
+
+# ---- under the ceiling, before all else
+
+[[overhead]]
+prefab = "lamps"
+
+# ---- large things: the ways between them stay open
+
+[[put]]
+model = "Toilet"
+front = 0.35
+corner = 0.5
+tries = 120
+as = "toilet"
+
+[[put]]
+model = "Shower"
+when = "space > 3.1 and chance(0.6)"
+front = 0.3
+corner = 1
+tries = 80
+
+[[put]]                       # another one if it is too wide
+model = "Basin"
+try = ["below(5)", 0, 1]
+front = 0.35
+tries = 80
+as = "basin"
+
+# ---- on the walls
+
+[[then]]                      # where one comes in
+model = "Light switch"
+rule = "by a door"
+height = [1.2, 1.25]
+tries = 12
+
+[[then]]
+model = "Mirror"
+rule = "hang"
+over = "basin"
+try = ["below(5)", 4, 1]
+height = [1.22, 1.3]
+spread = 0.02
+tries = 6
+
+[[then]]
+model = "Towel"
+rule = "hang"
+over = "basin"
+height = [1.25, 1.45]
+spread = 0.9
+tries = 40
+or = [{ over = "", height = [1.3, 1.5], spread = 0.3, tries = 80 }]
+
+[[then]]
+model = "Toilet roll"
+rule = "hang"
+over = "toilet"
+height = [0.66, 0.78]
+spread = 0.5
+tries = 60
+or = [{ over = "", spread = 0.3, tries = 50 }]
+
+[[then]]                      # all four are thrown so that old places stay
+set = "unused"
+to = "one_of(1, 2)"
+
+[[then]]
+set = "unused"
+to = "one_of(1, 2)"
+
+[[then]]
+set = "unused"
+to = "one_of(0, 1)"
+
+[[then]]                      # so many shelves
+set = "shelves"
+to = "one_of(0, 0, 1)"
+
+[[then]]
+model = "Wall shelf"
+rule = "hang"
+many = "shelves"
+height = [1.45, 1.75]
+as = "shelf"
+
+[[then]]
+model = "Wall socket"
+rule = "hang"
+many = "one_of(0, 1)"
+height = [0.3, 0.45]
+
+[[then]]
+model = "Vent"
+rule = "hang"
+height = ["ceiling - 0.45", "ceiling - 0.3"]
+
+# ---- on top of things
+
+[[then]]
+model = "Bathroom item"
+rule = "on top"
+on = "basin"
+many = 2
+face = true
+tries = 60
+
+[[then]]                      # on its tank
+model = "Bathroom item"
+rule = "on top"
+on = "toilet"
+shelf = "upper"
+face = true
+tries = 60
+
+[[then]]
+rule = "fill"
+each = "shelf"
+on = "shelf"
+models = ["Bathroom item"]
+many = "floor(2 + 3 * mess)"
+face = ["Bathroom item"]
+
+# ---- on the floor
+
+[[then]]                      # the brush
+model = "Mop"
+rule = "by a wall"
+beside = "toilet"
+variant = 3
+spread = 0.5
+tries = 40
+or = [{ beside = "", tries = 30 }]
+
+[[then]]
+model = "Mop"
+rule = "by a wall"
+when = "chance(0.6)"
+variant = "below(3)"
+corner = 0.9
+tries = 40
+
+[[then]]
+model = "Bucket"
+rule = "by a wall"
+when = "chance(0.4)"
+corner = 0.6
+tries = 30
+
+[[then]]
+model = "Bin"
+rule = "by a wall"
+when = "chance(0.6)"
+corner = 0.7
+tries = 30

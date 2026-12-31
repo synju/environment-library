@@ -1,0 +1,287 @@
+format = 1
+name = "Outer walls"
+kind = "outer walls"          # what is on the outside of a building, and at its foot
+gap = 1.7                     # m, from where on a stretch of wall is empty: see the end
+
+[awnings]                     # over windows and roll-up doors
+often = 0.35                  # how often a building has some
+each = 0.7                    # and then each window
+out = [0.75, 1.2]
+drop = [0.26, 0.36]
+
+[shutters]                    # of a window, if they fit
+often = 0.5
+
+# ---- at each door. along: m from its middle
+
+[[at_door]]
+model = "Doorstep"
+height = 0
+must = true
+
+[[at_door]]
+set = "covered"
+to = "chance(0.65)"
+
+[[at_door]]
+model = "Canopy"
+when = "covered"
+height = "tall + 0.24"
+must = true
+
+[[at_door]]
+set = "side"
+to = "one_of(-1, 1)"
+
+[[at_door]]
+model = "Outside lamp"
+when = "not covered"
+variant = "one_of(0, 1, 2, 3)"
+height = "tall + 0.42"
+must = true
+
+[[at_door]]
+model = "Outside lamp"
+when = "covered"
+variant = "one_of(0, 3, 4)"
+along = "0 - side * (wide / 2 + 0.36)"
+height = 1.95
+
+[[at_door]]
+model = "House number"
+along = "side * (wide / 2 + 0.36)"
+height = 1.75
+
+[[at_door]]
+model = "Letter box"
+along = "side * (wide / 2 + 0.36 + 0.05)"
+height = 1.3
+
+[[at_door]]
+model = "Bench"
+when = "chance(0.6)"
+along = "0 - side * (wide / 2 + 0.36 + between(0.6, 0.9))"
+standing = true
+
+# ---- at each roll-up door
+
+[[at_big_door]]
+model = "Drain"
+standing = true
+lift = 0.011                  # the ground has no hole for it
+must = true
+
+[[at_big_door]]
+set = "two"
+when = "ceiling > 2.75 and not awning"
+to = "chance(0.4)"
+
+[[at_big_door]]
+model = "Outside lamp"
+when = "ceiling > 2.75 and not awning"
+many = "1 + two"
+variant = "one_of(1, 2)"
+along = "0.7 * two * (2 * nth - 1)"
+height = "tall + 0.36"
+must = true
+
+[[at_big_door]]
+model = "Wall sign"
+variant = 2
+along = "one_of(-1, 1) * (wide / 2 + 0.45)"
+height = 1.75
+
+# ---- at each drainpipe: a barrel catches the rain
+
+[[at_drainpipe]]
+model = "Water butt"
+when = "chance(0.35)"
+along = "one_of(-1, 1) * 0.42"
+standing = true
+
+# ---- anywhere on the walls. First how many of each, by the length of all walls in m
+
+[[on_wall]]
+set = "coolers"
+to = "one_of(0, 1, 1, 2)"
+
+[[on_wall]]
+set = "vents"
+to = "round(length / 6 + between(-0.5, 0.5))"
+
+[[on_wall]]
+set = "hoses"
+to = "one_of(0, 1, 1)"
+
+[[on_wall]]
+set = "signs"
+to = "one_of(1, 1, 2)"
+
+[[on_wall]]
+set = "cables"
+to = "round(length / 9 + between(-0.5, 0.5))"
+
+[[on_wall]]
+set = "alarms"
+to = "one_of(1, 2, 2)"
+
+[[on_wall]]
+set = "dishes"
+to = "one_of(0, 1)"
+
+[[on_wall]]
+set = "tools"
+to = "one_of(0, 1, 1)"
+
+[[on_wall]]
+set = "lamps"
+to = "round(length / 12 + between(-0.5, 0.5))"
+
+[[on_wall]]
+set = "bins"
+to = "one_of(1, 1, 2, 3)"
+
+[[on_wall]]
+set = "leaning"
+to = "round(length / 8 + between(-0.5, 0.5))"
+
+[[on_wall]]
+set = "bottles"
+to = "one_of(0, 1, 1)"
+
+[[on_wall]]
+set = "firewood"
+to = "one_of(0, 1)"
+
+[[on_wall]]
+set = "benches"
+to = "one_of(0, 1)"
+
+[[on_wall]]
+set = "ladders"
+to = "one_of(0, 1)"
+
+[[on_wall]]
+set = "crates"
+to = "one_of(0, 1, 2)"
+
+[[on_wall]]
+set = "buckets"
+to = "one_of(0, 1, 1)"
+
+# what stands at the foot of a wall, the large things first
+
+[[on_wall]]
+model = "Wheelie bin"
+many = "bins"
+standing = true
+
+[[on_wall]]
+model = "Leaning things"
+many = "leaning"
+standing = true
+
+[[on_wall]]
+model = "Gas bottles"
+many = "bottles"
+standing = true
+
+[[on_wall]]
+model = "Firewood"
+many = "firewood"
+standing = true
+
+[[on_wall]]
+model = "Bench"
+many = "benches"
+standing = true
+
+[[on_wall]]
+model = "Ladder"
+many = "ladders"
+variant = "one_of(2, 3, 4)"
+standing = true
+
+[[on_wall]]
+model = "Crate"
+many = "crates"
+variant = "one_of(1, 3, 7)"
+standing = true
+
+[[on_wall]]
+model = "Bucket"
+many = "buckets"
+standing = true
+
+# and what hangs on it
+
+[[on_wall]]
+model = "Meter box"
+height = [1.25, 1.35]
+
+[[on_wall]]
+model = "Air conditioner"
+many = "coolers"
+height = [0.9, 1.9]
+
+[[on_wall]]
+model = "Outside vent"
+many = "vents"
+heights = [[1.9, 2.2], [1.8, 2.2], [1.5, 2.0], [0.35, 0.5], [1.2, 1.5]]       # of each shape
+
+[[on_wall]]
+model = "Hose"
+many = "hoses"
+height = [0.95, 1.1]
+
+[[on_wall]]
+model = "Wall sign"
+many = "signs"
+height = [1.7, 2.1]
+
+[[on_wall]]
+model = "Wall cable"
+many = "cables"
+height = [1.1, 1.7]
+
+[[on_wall]]
+model = "Alarm"
+many = "alarms"
+height = [2.1, 2.4]
+
+[[on_wall]]
+model = "Satellite dish"
+many = "dishes"
+height = [1.8, 2.2]
+
+[[on_wall]]
+model = "Garden tools"
+many = "tools"
+height = [1.35, 1.45]
+
+[[on_wall]]
+model = "Outside lamp"
+many = "lamps"
+height = [1.9, 2.2]
+
+# ---- where a stretch of wall is still empty: one of these
+
+[[in_gap]]
+model = "Leaning things"
+standing = true
+
+[[in_gap]]
+model = "Wall cable"
+height = 1.4
+
+[[in_gap]]
+model = "Wall sign"
+height = 1.8
+
+[[in_gap]]
+model = "Firewood"
+standing = true
+
+[[in_gap]]
+model = "Air conditioner"
+height = 1.5

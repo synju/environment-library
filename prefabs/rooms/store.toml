@@ -1,0 +1,178 @@
+format = 1
+name = "store"                 # what the map calls it
+colour = [196, 156, 112]      # on the map
+
+[room]
+door = 0.4                    # how often there is a door to it
+
+# ---- under the ceiling, before all else
+
+[[overhead]]
+prefab = "lamps"
+
+# ---- large things: the ways between them stay open
+
+[[put]]
+model = "Metal rack"
+many = "2 + (space > 6.5) + (space > 9)"
+corner = 0.6
+as = "rack"
+
+[[put]]                       # it is in some houses only
+set = "with_ladder"
+to = "chance(0.5)"
+
+[[put]]
+set = "shape"
+when = "with_ladder"
+to = 'least_used("Ladder")'
+
+[[put]]                       # 2 to 4 lean on a wall, by the rack if there is one
+set = "leans"
+to = "with_ladder and shape >= 2 and shape <= 4"
+
+[[put]]
+set = "by_rack"
+to = "leans and rack > 0 and chance(0.6)"
+
+[[put]]
+model = "Ladder"
+when = "by_rack"
+variant = "shape"
+beside = "rack"
+spread = 1.6
+
+[[put]]
+model = "Ladder"
+when = "with_ladder and not by_rack"
+variant = "shape"
+corner = "0.5 - 0.1 * leans"
+
+[[put]]
+model = "Filing cabinet"
+many = "one_of(0, 1)"
+corner = 0.6
+as = "cabinet"
+
+# ---- on the walls
+
+[[then]]                      # where one comes in
+model = "Light switch"
+rule = "by a door"
+height = [1.2, 1.25]
+tries = 12
+
+[[then]]
+model = "Clock"
+rule = "hang"
+when = "chance(0.25)"
+height = ["ceiling - 0.55", "ceiling - 0.35"]
+
+[[then]]                      # all four are thrown so that old places stay
+set = "unused"
+to = "one_of(1, 2)"
+
+[[then]]                      # so many shelves
+set = "shelves"
+to = "one_of(1, 2)"
+
+[[then]]
+set = "unused"
+to = "one_of(0, 1)"
+
+[[then]]
+set = "unused"
+to = "one_of(0, 0, 1)"
+
+[[then]]
+model = "Wall shelf"
+rule = "hang"
+many = "shelves"
+height = [1.45, 1.75]
+as = "shelf"
+
+[[then]]
+model = "Wall socket"
+rule = "hang"
+many = "one_of(0, 1)"
+height = [0.3, 0.45]
+
+[[then]]
+model = "Vent"
+rule = "hang"
+height = ["ceiling - 0.45", "ceiling - 0.3"]
+
+# ---- on top of things
+
+[[then]]
+rule = "fill"
+each = "rack"
+on = "rack"
+models = ["Cardboard box", "Cardboard box", "Cardboard box", "Cardboard box", "Crate", "Crate", "Paint tins", "Paint tins",
+          "Paint tins", "Bucket", "Jar", "Bottle", "Toolbox"]
+many = "floor(12 + 14 * mess)"
+face = ["Cardboard box", "Crate", "Toolbox"]
+low = ["Crate", "Toolbox", "Bucket", "Power tools"]
+high = ["Jar", "Bottle", "Mug", "Hand tools"]
+
+[[then]]
+rule = "fill"
+each = "shelf"
+on = "shelf"
+models = ["Paint tins", "Paint tins", "Jar", "Bottle"]
+many = "floor(4 + 6 * mess)"
+
+[[then]]
+rule = "fill"
+each = "cabinet"
+on = "cabinet"
+models = ["Cardboard box", "Paint tins", "Toolbox"]
+many = 3
+face = ["Cardboard box", "Toolbox"]
+
+# ---- under the ceiling and on the floor
+
+[[then]]
+model = "Pipe"
+rule = "from ceiling"
+when = "chance(0.5)"
+length = ["short", "long", "long"]
+edge = true
+
+[[then]]
+prefab = "cardboard-box"
+many = "round(4 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+
+[[then]]
+prefab = "crate"
+many = "round(3 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+
+[[then]]
+model = "Paint tins"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+tries = 40
+anywhere = 0.13
+many = "round(2 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+model = "Bucket"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+tries = 40
+anywhere = 0.13
+many = "round(1 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+model = "Bin"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+tries = 40
+anywhere = 0.13
+many = "round(0.7 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true

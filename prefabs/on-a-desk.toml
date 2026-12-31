@@ -1,0 +1,49 @@
+format = 1
+name = "Desk in use"          # its chair, and what lies on it
+
+[[put]]
+set = "along"
+to = "between(-0.15, 0.15)"
+
+[[put]]                       # the first that fits
+model = "Office chair"
+rule = "seat"
+near = "host"
+aside = "along"
+or = [{ aside = -0.35 }, { aside = 0.35 }, { model = "Chair", aside = 0 }, { model = "Chair", aside = -0.4 }, { model = "Chair", aside = 0.4 }]
+
+[[put]]                       # the first desk always has a computer
+set = "computer"
+to = "nth == 0 or chance(0.6)"
+
+[[put]]
+model = "Computer"
+rule = "on top"
+on = "host"
+when = "computer"
+try = ["shuffled(0, 2, 3)", 1]
+face = true
+tries = 120
+
+[[put]]
+model = "Computer"
+rule = "on top"
+on = "host"
+when = "not computer and chance(0.6)"
+variant = 4
+face = true
+tries = 60
+
+[[put]]
+model = "Desk lamp"
+rule = "on top"
+on = "host"
+tries = 60
+
+[[put]]
+rule = "fill"
+on = "host"
+models = ["Papers", "Papers", "Papers", "Papers", "Papers", "Mug", "Mug", "Bottle", "Hand tools", "Jar", "Cardboard box",
+          "Loose paper", "Loose paper", "Drink can", "Cup"]
+many = "floor(6 + 8 * mess)"
+face = ["Papers", "Cardboard box"]

@@ -2,6 +2,11 @@ format = 1
 name = "workshop"
 about = "A single workshop on open land."
 
+[settings.size]               # what somebody can choose in SimLAB
+says = "Size"
+help = "How large the building is."
+words = ["any", "small", "large"]     # the first is the usual one
+
 [open]                        # no road: one building on grass
 building = "workshop"
 before_the_door = 5           # m from the door to the middle of the place, where runs start

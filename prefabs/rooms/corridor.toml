@@ -1,0 +1,112 @@
+format = 1
+name = "corridor"              # what the map calls it
+colour = [180, 183, 190]      # on the map
+
+[room]
+entrance = true               # one comes in here. Its lamps are always on
+
+# ---- under the ceiling, before all else
+
+[[overhead]]
+prefab = "lamps"
+
+# ---- large things: the ways between them stay open
+
+[[put]]
+model = "Filing cabinet"
+many = "one_of(0, 1, 1)"
+corner = 0.7
+as = "cabinet"
+
+# ---- on the walls
+
+[[then]]                      # where one comes in
+model = "Light switch"
+rule = "by a door"
+height = [1.2, 1.25]
+tries = 12
+outside = true
+
+[[then]]
+model = "Clock"
+rule = "hang"
+when = "chance(0.25)"
+height = ["ceiling - 0.55", "ceiling - 0.35"]
+
+[[then]]                      # all four are thrown so that old places stay
+set = "unused"
+to = "one_of(1, 2)"
+
+[[then]]
+set = "unused"
+to = "one_of(1, 2)"
+
+[[then]]
+set = "unused"
+to = "one_of(0, 1)"
+
+[[then]]
+set = "unused"
+to = "one_of(0, 0, 1)"
+
+[[then]]
+model = "Wall socket"
+rule = "hang"
+many = "one_of(0, 1)"
+height = [0.3, 0.45]
+
+# ---- on top of things
+
+[[then]]
+rule = "fill"
+each = "cabinet"
+on = "cabinet"
+models = ["Cardboard box", "Toolbox", "Mug", "Bucket"]
+many = "floor(1 + 2 * mess)"
+face = ["Cardboard box", "Toolbox"]
+
+# ---- under the ceiling and on the floor
+
+[[then]]
+model = "Pipe"
+rule = "from ceiling"
+when = "chance(0.6)"
+length = ["short", "long", "long"]
+edge = true
+
+[[then]]
+model = "Mat"
+rule = "on floor"
+when = "chance(0.7)"
+near = "entrance"
+edge = 0
+tries = 30
+in_the_way = true
+
+[[then]]
+prefab = "litter"
+many = "round(1.2 * mess * between(0.3, 1.5))"
+
+[[then]]
+prefab = "cardboard-box"
+many = "round(1.2 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+
+[[then]]
+model = "Bucket"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+tries = 40
+anywhere = 0.13
+many = "round(0.6 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+model = "Bin"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+tries = 40
+anywhere = 0.13
+many = "round(0.6 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true

@@ -1,0 +1,20 @@
+format = 1
+name = "Crate, often with boxes on it"
+
+[[put]]
+model = "Crate"
+rule = "by a wall"
+corner = 0.55
+careless = 9
+tries = 40
+anywhere = 0.13               # some are just left somewhere
+loose = true
+as = "crate"
+
+[[then]]
+rule = "fill"
+on = "crate"
+when = "chance(0.6)"
+models = ["Cardboard box", "Cardboard box", "Toolbox", "Paint tins"]
+many = 3
+face = ["Cardboard box", "Toolbox"]

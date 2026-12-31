@@ -1,0 +1,548 @@
+format = 1
+name = "Yard of a house"
+kind = "yard"                 # a plot with a building on it. What is left out here is not there
+full = [0.6, 1.3]             # how much stands about, any between
+
+[size]                        # m. All plots are as deep, the street sees to that
+sides = [18.0, 32.0]          # no plot is narrower or wider
+around = [[1.7, 2.6], [3, 5.5], [3, 5.5], [5.5, 9]]     # beside and behind the building: one of these for each side
+front = [4, 10]               # before it
+front_with_drive = [6.5, 12.5]
+
+[ground]
+of = [["concrete", 3], ["gravel", 3], ["dirt", 3], ["asphalt", 1.5], ["slabs", 0.7]]    # where no garden is, and how often each comes
+
+[ground.shapes]               # which shapes of the model Ground these names are
+concrete = [0, 1, 2]
+gravel = [3]
+dirt = [4]
+slabs = [5]
+paving = [6]
+asphalt = [7]
+lawn = [8]
+soil = [9]
+
+[ground.strip]                # another one along one edge
+often = "0.55 - 0.5 * garden"
+wide = [1.0, 2.6]
+of = ["dirt", "gravel", "concrete"]
+
+[path]                        # from the gate to the door
+way_in = [1.05, 1.3]          # how wide the gate is, if there is no driveway
+wide = [0.9, 1.2]
+not_as_ground = 0.8           # how often it is one of these, else it is as the ground of the yard
+of = ["slabs", "paving", "concrete", "gravel"]
+
+[drive]
+often = 0.35                  # how often there is one
+often_with_big_door = 0.85    # and if the building has a roll-up door
+wide = [2.8, 3.3]
+before_house = [5.5, 7.5]     # how long, if the building is behind it
+beside_house = [5.5, 9]
+before_two_doors = [4.5, 6]   # the wide part before a garage for two
+of = ["concrete", "gravel", "asphalt", "paving", "slabs"]
+tracks = 0.35                 # how often there are only two tracks, if the yard is one of these
+tracks_on = ["gravel", "dirt", "lawn"]
+tracks_of = ["concrete", "slabs"]
+kerb = 0.5
+
+# ---- fences, walls, hedges and the gate
+
+[edges]
+high = [1.75, 2.1]            # all edges of a plot have one of two heights
+low = [0.8, 1.05]
+most_kinds = 3                # on one plot
+same = 0.45                   # how often a side is as most of them
+changes = 0.25                # how often a side changes on the way
+lean = 1.8                    # degrees, to either side
+# One line for each shape of the model Fence, in their order. tall: as it is made. gate, post: which ones go with it. in: how far it comes into the
+# plot. half_post: half of its post. tops: a topping, -1 for none. wire: how high that is what a topping is fixed to. back: how thick it is, if
+# things can lean on it. leans: how much of `lean`.
+fences = [
+  { name = "boards", tall = 1.85, gate = 0, post = 0, in = 0.03, half_post = 0.05, back = 0.018, leans = 0 },
+  { name = "pickets", tall = 1.13, gate = 4, post = 0, in = 0.04, half_post = 0.05, leans = 0 },
+  { name = "slats", tall = 1.75, gate = 0, post = 0, in = 0.05, half_post = 0.05 },
+  { name = "old boards", tall = 1.7, gate = 4, post = 0, in = 0.04, half_post = 0.05, leans = 0.35 },
+  { name = "sheets", tall = 1.93, gate = 2, post = 1, in = 0.025, half_post = 0.03, tops = [-1, -1, 0, 1], wire = 1.89 },
+  { name = "palisade", tall = 2.05, gate = 1, post = 1, in = 0.015, half_post = 0.05, tops = [-1, -1, -1, 0], wire = 1.97 },
+  { name = "railings", tall = 1.55, gate = 1, post = 1, in = 0.03, half_post = 0.03 },
+  { name = "mesh", tall = 2.0, gate = 3, post = 1, in = 0.01, half_post = 0.026, leans = 0 },
+  { name = "panels", tall = 1.9, gate = 2, post = 3, in = 0.065, half_post = 0.07, tops = [-1, -1, 0, 1], wire = 1.79, back = 0.028, piers = true },
+  { name = "stones", tall = 1.36, gate = 4, post = 0, in = 0.21, half_post = 0, stones = true },
+  { name = "tall slats", tall = 2.05, gate = 2, post = 1, in = 0.05, half_post = 0.05, back = 0.052 },
+  { name = "bars", tall = 1.85, gate = 3, post = 1, in = 0.035, half_post = 0.03 },
+]
+
+# One line for each shape of the model Hedge, in their order. tall: as it is made. half: how far it comes to each side. off: how much farther in it
+# stands, so that a wide one stays out of the plot of the neighbour.
+hedges = [
+  { tall = 1.29, half = 0.31, off = 0 },        # 0 to 2 are trimmed: dark, middle and light green
+  { tall = 1.30, half = 0.31, off = 0 },
+  { tall = 1.27, half = 0.31, off = 0 },
+  { tall = 1.54, half = 0.46, off = 0.1 },      # 3 to 5 are the same ones, gone wild
+  { tall = 1.52, half = 0.46, off = 0.1 },
+  { tall = 1.50, half = 0.46, off = 0.1 },
+]
+
+[[edges.kind]]                # what an edge can be, and how often each comes
+of = "fence"
+often = 6
+fences = ["boards", "slats", "old boards", "sheets", "palisade", "railings", "mesh", "panels", "tall slats", "bars"]
+
+[[edges.kind]]
+of = "wall"
+often = 3
+shapes = [0, 1, 2, 3, 4, 5, 6]
+tops = [-1, -1, -1, 0, 1]
+
+[[edges.kind]]                # with a fence on it, or just low
+of = "low wall"
+often = 1.2
+shapes = [0, 1, 2, 3, 4, 5, 6]
+fences = ["none", "railings", "slats", "bars"]
+
+[[edges.kind]]
+of = "low fence"
+often = 0.7
+fence = "stones"
+
+[[edges.kind]]
+of = "low fence"
+often = 0.5
+fence = "pickets"
+
+[[edges.kind]]
+of = "hedge"
+often = "4 * garden"
+heights = ["high", "high", "low"]
+shapes = [0, 1, 2]
+untrimmed = [3, 4, 5]         # in their place in an overgrown garden,
+untrimmed_often = 0.4         # and so often in one that is lived in
+
+[edges.gate]
+often = { shut = 0.2, ajar = 0.2, "half open" = 0.25, open = 0.35 }
+shapes = [0, 1, 1, 2, 3]      # with a wall or a hedge
+slides = 0.3                  # how often one for cars slides
+sliding = [0, 1]
+
+# ---- buildings and cars
+
+[garage]
+often = 0.45                  # how often one stands on its own
+often_with_big_door = 0.3
+for_two = 0.55                # how often for two cars
+wide = [3.3, 3.9]
+wide_for_two = [6.0, 6.7]
+deep = [5.6, 6.4]
+from_house = [2.2, 3.4]
+not_at_the_back = 0.75
+as_house = 0.6                # how often its walls are as those of the building
+doors = ["roll", "roll", "tilt", "tilt", "pair", "pair"]
+rolled = { shut = 0.2, "a third" = 0.1, "two thirds" = 0.25, open = 0.45 }      # how far a rolling door is open, and how often
+opened = { shut = 0.2, some = 0.3, most = 0.5 }                                 # and any other
+window = 0.7
+window_wide = [0.8, 1.1]      # one of these
+ridge = 0.6                   # how often it has one, else its roof is flat
+slope = [14, 26]              # degrees
+slope_for_two = [12, 18]
+over = [0.15, 0.3]            # how far the roof goes over the walls
+covers = [2, 3, 4, 5, 6]      # shapes of the model Roof
+floor = [0, 1, 2]             # shapes of the model Ground
+
+[garage.attached]             # against the building, if that is high enough
+often = 0.65
+wide = [3.3, 3.9]
+deep = [5.5, 6.3]
+before_house = [-1.2, 1.4]    # how far its front is before that of the building, or behind it
+not_behind = 0.7              # how often it does not face away from the door
+
+[[garage.inside]]             # each of these comes so often
+models = ["Storage shelf", "Tyres", "Bicycle", "Metal rack", "Cardboard box", "Toolbox", "Storage shelf", "Spare wood", "Mower", "Drum",
+          "Cardboard box", "Bucket"]
+variants = { "Spare wood" = 0, "Drum" = 0 }
+often = "0.55 * full + 0.15"
+
+[[garage.inside]]
+model = "Garden tools"
+rule = "hang"
+when = "chance(0.5)"
+height = 1.45
+
+[shed]
+often = 0.6
+sides = ["back", "back", "right", "left", "front"]      # where it stands
+in_a_corner = 0.65
+wide = [1.9, 3.0]
+deep = [1.9, 4.0]
+wide_if_tight = [1.9, 2.3]    # if there is no space for a larger one
+deep_if_tight = [1.9, 2.4]
+roofs = ["gable", "gable", "lean"]
+slope_of_gable = [0.3, 0.55]
+slope_of_lean = [0.1, 0.18]
+opened = { shut = 0.12, ajar = 0.33, open = 0.55 }
+window = 0.6
+
+[[shed.inside]]
+set = "shelf"
+to = "one_of(1, 2)"
+
+[[shed.inside]]
+model = "Garden tools"
+rule = "hang"
+height = 1.4
+
+[[shed.inside]]
+model = "Hose"
+rule = "hang"
+when = "chance(0.3)"
+variant = 0
+height = 1.2
+
+[[shed.inside]]
+models = ["Storage shelf", "Mower", "Soil bags", "Plant pots", "Wheelbarrow", "Watering can", "Bucket", "Spare wood", "Plant pots", "Tyres"]
+variants = { "Storage shelf" = "shelf", "Spare wood" = 0, "Tyres" = 0 }
+often = "0.5 * full + 0.25"
+
+[cars]                        # how often
+on_drive = 0.6
+in_garage = 0.45
+in_garage_for_two = 0.5       # for each of its places
+windows_shut = 0.55
+trailer = 0.4
+
+# ---- the garden. The formulas know: garden (how much of the plot, 0 to 1), and neat, lived_in and overgrown (1 if it is)
+
+[garden]
+often = { garden = 0.7, part = 0.3, bare = 0 }          # nearly all of the plot, a part of it, or none
+garden = [0.7, 1.0]           # how much that is
+part = [0.2, 0.55]
+all_from = 0.65               # from here on, all that is not built or driven on is lawn
+kept = { neat = 0.35, "lived in" = 0.4, overgrown = 0.25 }
+colours = 5                   # so many greens on one plot
+
+[garden.lawn]
+of = "lawn"
+from_house = [0, 0.7, 1.1]    # if only a part is garden: a strip of the yard is so wide between house and lawn, one of these
+high = { neat = 0.03, "lived in" = 0.05, overgrown = 0.085 }
+
+[garden.patio]                # against the house, to sit on
+often = "0.3 + 0.6 * garden"
+wide = [2.8, 4.5]
+deep = [2.4, 3.4]
+of = ["slabs", "paving"]      # or as the path,
+not_as_path = ["gravel"]      # if that is none of these
+
+[garden.patio.table]          # shapes of Garden table. 0: with benches, 1: white, with 3 chairs, 2: small, of iron, with 2 chairs
+model = "Garden table"
+shapes = [1, 2, 2, 0]
+if_small = 2                  # on a patio that is less than 2.5 m deep
+
+# Shapes of Potted plant. 0: geraniums, 1: a clipped ball on a stem, 2: daisies, 3: lavender in a wooden box, 4: grass in a glazed pot, 5: daisies,
+# 6: a clipped ball in a concrete box, 7: hosta in a stone pot
+[garden.patio.pots]           # in its corners
+model = "Potted plant"
+shapes = [0, 1, 2, 3, 4, 5, 6, 7]
+often = 0.5
+size = [0.8, 1.05]            # 1 is as the model is made
+
+[garden.pots]                 # beside each door
+model = "Potted plant"
+shapes = [0, 1, 2, 3, 4, 5, 6, 7]
+often = "0.25 + 0.5 * garden"
+size = [1, 1]
+aside = [0.38, 0.5]           # m from the opening
+
+# Shapes of Tree. 0 and 1: broad, 2: birch, 3: apple, 4: orange, 5: cypress, a column, 6: pine, 7: a young one, tied to a stake, 8: only branches
+[garden.trees]
+model = "Tree"
+shapes = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+sorts = 4                     # so many of these on one plot,
+one_of_these = 0.8            # and so often it is one of them, else a slim one
+slim = [2, 5, 7]
+many = "round(garden * free / 75 + between(0, 1.6))"    # free: m2 without a building on it
+without_garden = [0, 0, 0, 1] # how many there are then, one of these
+most = 6
+size = [0.8, 1.9]
+trunk = [0.36, 0.45, 0.12, 0.3, 0.7, 0.15, 0.12, 0.3, 0.35]     # of each shape: how far it comes from its middle at the ground, at size 1
+from_edge = 0.58              # its trunk stays so far away from the edge: a hedge is as wide
+on_lawn = 0.85                # how often it cannot stand beside the lawn
+apart = 0.7                   # 1: two of them just touch
+
+[garden.trees.leaves]         # fallen ones
+model = "Fallen leaves"
+shapes = [0, 1, 2, 3]         # from few to many, 3 is a small heap
+under = [0, 1, 2, 3, 8]       # these trees lose them, but not in a neat garden
+under_others = 0.25           # how often there are some under any tree
+many = [1, 2, 3]
+deep_in_grass = 0.35          # of its height
+
+[garden.beds]
+of = "soil"
+along_edge = "0.35 + 0.4 * garden"      # how often there is one along each edge
+deep = [0.6, 1.15]
+shorter = 0.6                 # how often it is only a part of the free stretch
+part = [0.4, 1.0]
+at_house = "0.25 + 0.45 * garden"       # and against each wall
+deep_at_house = [0.45, 0.65]
+each_stretch = 0.75
+
+# Shapes of Flowers. 0 to 2: daisies, 3: lavender, 4 and 5: tulips, 6: hosta, 7: fern, 8: geraniums, 9: high grass
+[garden.beds.flowers]
+model = "Flowers"
+shapes = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+sorts = [1, 2, 3]             # so many in one bed
+other_sort = 0.18             # how often the next one is of another sort
+rows = 0.36                   # m between two rows
+apart = [0.27, 0.42]          # and between two plants
+size = [0.7, 1.0]
+full = { neat = 0.93, "lived in" = 0.7, overgrown = 0.7 }       # how many of them are there
+large = [6, 7, 9]             # these are smaller here, and farther apart
+large_size = 0.75
+large_apart = 1.35
+
+# Shapes of Bush. 0: round, 1: dark, 2: low and light, 3: high and grey, 4: red leaves, 5: large, 6: hydrangea, 7: red flowers, 8: pink flowers
+[garden.beds.shrubs]
+model = "Bush"
+shapes = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+bed_from = 0.75               # only in a bed that is deeper
+when = "one_of(0, 0, 1)"
+size = [0.6, 0.95]
+tall = [1, 1.25]              # times its size
+apart = [1.3, 2.6]
+
+# Shapes of Weed. 0 to 2: dandelions, 3 and 4: nettles, 5 and 6: clover, 7: dock, 8: thistle, 9: a tuft of grass
+[garden.beds.weeds]
+model = "Weed"
+shapes = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+many = { neat = 0.1, "lived in" = 1, overgrown = 3 }    # for each m of the bed
+size = [0.6, 1.1]
+
+[garden.bushes]               # on their own, on the lawn
+model = "Bush"
+shapes = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+many = "round(garden * between(1, 6) * (1 + 0.5 * overgrown)) + overgrown * one_of(0, 1, 2)"
+size = [0.65, 1.1]
+at_edge = 0.75                # how often close to an edge
+
+# Shapes of Climber. 0 and 1: ivy, 2: a small one, 3: with red leaves, 4: with long leaves, 5: wide and low
+[garden.climbers]
+model = "Climber"
+shapes = [0, 1, 2, 3, 4, 5]
+sorts = 2                     # on one house
+on_house = "(garden + 0.15 * lived_in + 0.55 * overgrown) * between(0, 4) + 0.3"        # how many, without what is behind the point
+on_fence = "(garden + 0.15 * lived_in + 0.55 * overgrown) * between(0, 2.5) + 0.2"      # on each wall and close fence of the yard
+fence_shapes = [0, 2, 5]      # the low ones
+
+[garden.wild]                 # what nobody planted
+much = { neat = 0.12, "lived in" = 0.6, overgrown = 1.6 }       # times these:
+at_walls = 0.7                # for each m of wall,
+at_edges = 1.1                # each m of the edges
+elsewhere = 0.13              # and each m2
+long_grass_share = 0.35       # else it is a weed
+
+[garden.wild.weeds]
+model = "Weed"
+shapes = [0, 1, 2, 5, 6, 9]   # low ones
+tall = [3, 4, 7, 8]
+tall_at_walls = 0.15          # how often it is a tall one
+tall_at_edges = { neat = 0.05, "lived in" = 0.35, overgrown = 0.35 }
+tall_on_lawn = { neat = 0, "lived in" = 0, overgrown = 0.25 }
+size = [0.55, 1.15]
+
+[garden.wild.long_grass]      # shapes of Long grass: 0.16 to 0.55 m high, 3, 4 and 6 with ears
+model = "Long grass"
+shapes = [0, 1, 2, 3, 4, 5, 6, 7]
+size = [0.35, 0.9]
+grown = { neat = 0.636, "lived in" = 0.78, overgrown = 1 }      # times its size
+
+[garden.wild.patches]         # of long grass on the lawn, where nobody mows
+many = { neat = 0, "lived in" = 0.35, overgrown = 2 }   # for each m2 of lawn
+most = 420
+size = [0.5, 1.0]
+grown = { neat = 0, "lived in" = 0.7, overgrown = 1 }
+spots = 6                     # most of it is in so many spots
+wide = [0.6, 2.2]
+in_spots = 0.7
+
+# ---- things that stand about: before the trees grow
+
+[[put]]                       # a table on the lawn, if there is no patio
+model = "Garden table"
+when = "not patio and garden > 0.4 and chance(0.4)"
+variant = "one_of(0, 0, 1)"
+edge = 0
+
+[[put]]
+set = "lit"
+to = "chance(0.45)"
+
+[[put]]
+set = "lamp"
+when = "lit"
+to = 'least_used("Yard lamp")'
+
+[[put]]
+set = "few"
+when = "lit"
+to = "one_of(1, 1, 2)"
+
+[[put]]
+set = "more"
+when = "lit"
+to = "one_of(2, 3, 4)"
+
+[[put]]                       # 0 and 1 are low ones by the path, 2 stands at an edge
+model = "Yard lamp"
+when = "lit"
+variant = "lamp"
+many = "(lamp == 0) * few + (lamp == 1) * more + (lamp > 1)"
+near = "path"
+edge = "0.8 * (lamp == 2)"
+
+[[put]]
+model = "Washing line"
+when = "chance(0.35)"
+near = "door"
+edge = 0
+
+# ---- and after them. A yard of the usual size with nothing green in it has busy = 1
+
+[[then]]
+set = "busy"
+to = "full * space / 250 * (1 - (0.5 + 0.25 * neat) * garden)"
+
+[[then]]                      # at each wall and close fence
+models = ["Leaning things", "Leaning things", "Firewood", "Bench"]
+rule = "against fence"
+many = "about(0.7 * busy)"
+
+[[then]]                      # so many corners for rough things, away from the door
+heaps = "one_of(1, 1, 2)"
+
+[[then]]                      # a lorry has to reach it
+model = "Skip"
+when = "full > 0.5 and chance(0.4)"
+near = "drive"
+
+[[then]]
+model = "Water tank"
+when = "chance(0.35)"
+near = "water"
+
+[[then]]
+model = "Pallets"
+many = "about(1.6 * busy)"
+near = ["heaps"]
+edge = 0.85
+tries = 14
+
+[[then]]
+model = "Scrap"
+many = "about(1.4 * busy)"
+near = ["heaps"]
+edge = 0.9
+tries = 14
+
+[[then]]
+model = "Heap"
+many = "about(0.5 * busy)"
+near = ["heaps"]
+edge = 0.6
+tries = 14
+
+[[then]]
+model = "Blocks"
+many = "about(0.7 * busy)"
+near = ["heaps"]
+edge = 0.85
+tries = 14
+
+[[then]]
+model = "Drum"
+many = "about(1.6 * busy)"
+near = ["heaps"]
+edge = 0.85
+tries = 14
+
+[[then]]
+model = "Cable drum"
+many = "about(0.7 * busy)"
+near = ["heaps"]
+edge = 0.6
+tries = 14
+
+[[then]]
+model = "Wheelbarrow"
+many = "about(0.7 * busy)"
+near = ["heaps"]
+edge = 0.5
+tries = 14
+
+[[then]]
+model = "Wheelie bin"
+many = "about(0.5 * busy)"
+near = ["gate"]
+edge = 1
+tries = 14
+
+[[then]]
+model = "Cone"
+many = "about(0.8 * busy)"
+near = ["gate", "heaps"]
+edge = 0.3
+tries = 14
+
+[[then]]
+model = "Crate"
+many = "about(1.0 * busy)"
+variant = "one_of(1, 3, 7)"
+near = ["door", "heaps"]
+edge = 0.7
+tries = 14
+
+[[then]]
+model = "Bucket"
+many = "about(1.0 * busy)"
+near = ["door", "water"]
+edge = 0.5
+tries = 14
+
+[[then]]
+model = "Tyres"
+many = "about(0.5 * busy)"
+near = ["heap", "garage"]
+edge = 0.9
+tries = 14
+
+[[then]]                      # thrown so that old places stay
+set = "unused"
+to = "one_of(0, 0, 1)"
+
+[[then]]
+set = "unused"
+to = "one_of(2, 3, 4)"
+
+[[then]]                      # some stand where they do not belong
+models = ["Bucket", "Crate", "Cone", "Wheelbarrow", "Pallets", "Drum", "Tyres"]
+variants = { "Crate" = "one_of(1, 3, 7)", "Tyres" = 0, "Drum" = 1 }
+many = "one_of(0, 1, 2)"
+edge = 0
+on_drive = true
+
+[[then]]
+model = "Puddle"
+many = "about(one_of(0, 0, 1.5, 3) * busy)"
+edge = 0.1
+flat = true
+
+[[then]]                      # light litter that blew up against the edges
+models = ["Drink can", "Drink can", "Packet", "Loose paper", "Cup"]
+variants = { "Drink can" = "one_of(3, 4)", "Cup" = "one_of(2, 3)" }
+many = "about(3.5 * busy)"
+edge = 0.75
+on_drive = true
+
+[[then]]
+model = "Oil stain"
+rule = "where cars stand"
+many = "one_of(0, 1, 1, 2)"

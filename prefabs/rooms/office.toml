@@ -1,0 +1,187 @@
+format = 1
+name = "office"                # what the map calls it
+colour = [180, 156, 228]      # on the map
+
+[room]
+door = 0.75                   # how often there is a door to it
+
+# ---- under the ceiling, before all else
+
+[[overhead]]
+prefab = "lamps"
+
+# ---- large things: the ways between them stay open
+
+[[put]]
+model = "Desk"
+many = "1 + (space > 8)"
+tries = 90
+as = "desk"
+
+[[put]]                       # in the smallest ones: both if there is space, but only the first is worked at
+model = "Desk"
+when = "desk == 0"
+variant = 4
+tries = 90
+as = "small_desk"
+
+[[put]]
+model = "Workbench"
+when = "desk == 0"
+variant = 6
+tries = 90
+as = "small_bench"
+
+[[put]]
+join = "desk"
+with = "small_desk"
+
+[[put]]
+join = "desk"
+with = "small_bench"
+when = "desk == 0"
+
+[[put]]
+model = "Bookcase"
+many = "1 + (space > 9)"
+corner = 0.6
+as = "bookcase"
+
+[[put]]
+model = "Filing cabinet"
+many = "one_of(1, 1, 2) + (space > 9)"
+corner = 0.6
+as = "cabinet"
+
+# ---- on the walls
+
+[[then]]                      # where one comes in
+model = "Light switch"
+rule = "by a door"
+height = [1.2, 1.25]
+tries = 12
+
+[[then]]
+model = "Whiteboard"
+rule = "hang"
+many = "one_of(1, 1, 2)"
+height = [1.5, 1.62]
+tries = 80
+
+[[then]]
+model = "Clock"
+rule = "hang"
+height = ["ceiling - 0.55", "ceiling - 0.35"]
+
+[[then]]                      # all four are thrown so that old places stay
+set = "unused"
+to = "one_of(1, 2)"
+
+[[then]]
+set = "unused"
+to = "one_of(1, 2)"
+
+[[then]]
+set = "unused"
+to = "one_of(0, 1)"
+
+[[then]]
+set = "unused"
+to = "one_of(0, 0, 1)"
+
+[[then]]
+model = "Wall shelf"
+rule = "hang"
+height = [1.45, 1.75]
+as = "shelf"
+
+[[then]]                      # power for what stands on it
+model = "Wall socket"
+rule = "hang"
+over = "desk"
+aside = "one_of(-0.9, 0.9)"
+height = [1.0, 1.25]
+tries = 20
+
+[[then]]
+model = "Wall socket"
+rule = "hang"
+many = "one_of(0, 1)"
+height = [0.3, 0.45]
+
+[[then]]
+model = "Vent"
+rule = "hang"
+height = ["ceiling - 0.45", "ceiling - 0.3"]
+
+# ---- on top of things
+
+[[then]]
+prefab = "on-a-desk"
+each = "desk"
+on = "desk"
+
+[[then]]
+rule = "fill"
+each = "bookcase"
+on = "bookcase"
+models = ["Papers", "Papers", "Cardboard box", "Mug", "Jar", "Desk lamp"]
+many = "floor(4 + 7 * mess)"
+face = ["Papers", "Cardboard box"]
+
+[[then]]
+rule = "fill"
+each = "cabinet"
+on = "cabinet"
+models = ["Cardboard box", "Papers", "Papers", "Mug", "Bottle", "Desk lamp"]
+many = "floor(1 + 3 * mess)"
+face = ["Papers", "Cardboard box"]
+
+[[then]]
+rule = "fill"
+each = "shelf"
+on = "shelf"
+models = ["Papers", "Mug", "Bottle", "Jar", "Cardboard box"]
+many = "floor(3 + 5 * mess)"
+face = ["Papers", "Cardboard box"]
+
+# ---- on the floor
+
+[[then]]
+model = "Mat"
+rule = "on floor"
+when = "chance(0.6)"
+edge = 0
+tries = 30
+in_the_way = true
+
+[[then]]
+prefab = "litter"
+many = "round(2.2 * mess * between(0.3, 1.5))"
+
+[[then]]
+model = "Bin"
+rule = "by a wall"
+beside = "desk"
+spread = 1.7
+careless = 12
+tries = 30
+elsewhere = 0.4
+anywhere = 0.13
+many = "round(1.3 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]                      # without a desk
+model = "Bin"
+rule = "by a wall"
+when = "desk == 0"
+corner = 0.55
+careless = 9
+tries = 40
+anywhere = 0.13
+many = "round(1.3 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"
+loose = true
+
+[[then]]
+prefab = "cardboard-box"
+many = "round(1.6 * (0.4 + 0.8 * mess) * between(0.6, 1.4))"

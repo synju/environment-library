@@ -2,11 +2,22 @@ format = 1
 name = "Workshop"
 kind = "building"
 mess = [0.45, 1.0]            # how messy, any between: 0 is tidy, 1 is very messy
+outer = "outer-walls"         # what is on its outer walls and at their foot
 
 [size]
 width = [4.5, 4.75, 5.0, 5.25, 5.5, 5.75, 6.0, 6.25, 6.5]    # one of these: beams come in these lengths
 depth = [3.7, 5.4]                                           # any between
 height = [2.7, 3.2]                                          # one of these
+
+[[size.or]]                   # these numbers in place of those above, if this is true
+when = 'size == "small"'
+width = [4.5, 4.75, 5.0]
+depth = [3.7, 4.2]
+
+[[size.or]]
+when = 'size == "large"'
+width = [6.0, 6.25, 6.5]
+depth = [4.8, 5.4]
 
 [plan.often]                  # the shapes of the building, and how often each comes
 "box" = 1

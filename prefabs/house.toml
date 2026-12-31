@@ -1,0 +1,72 @@
+format = 1
+name = "House with a workshop"
+kind = "building"
+seed = "Workshop"             # the word in the dice, so that old numbers give the same houses
+mess = [0.45, 1.0]            # how messy, any between: 0 is tidy, 1 is very messy
+yard = "yards/house"          # its fence, garage, shed and all that stands about
+outer = "outer-walls"         # what is on its outer walls and at their foot
+
+[size]                        # of the main room
+width = [6.0, 6.25, 6.5]      # one of these: beams come in these lengths
+depth = [4.8, 5.4]            # any between
+height = [2.7, 3.2]           # one of these
+scale = 1.12                  # of the other rooms
+
+[plan]
+usual = "through hall"        # most have this shape
+usual_share = 0.8             # so many. The others have one of these, by how often each comes
+
+[plan.often]
+"box" = 1
+"corner missing" = 2
+"beside" = 2
+"two beside" = 2
+"passage" = 1.6
+"divided" = 2
+"stacked" = 2.4
+"row behind" = 2
+"hall beside" = 2
+"long passage" = 1.6
+"through hall" = 24
+
+[plan.rooms]                  # which rooms a shape has besides the main one. A name twice comes twice as often
+"beside" = ["store", "store", "office", "kitchen", "bathroom"]
+"two beside" = ["store", "office", "kitchen"]
+"passage" = ["store", "office", "kitchen"]
+"stacked" = ["kitchen", "bathroom"]
+"row behind" = [["bathroom", "kitchen", "office"], ["bathroom", "kitchen", "store"], ["kitchen", "bathroom", "office"], ["office", "kitchen", "bathroom"]]
+"hall beside" = { behind = ["kitchen", "bathroom"], beside = ["office", "office", "store"] }
+"long passage" = { behind = ["kitchen", "bathroom"], beside = ["office", "office", "store"] }
+"through hall" = { behind = ["kitchen", "bathroom", "office"], beside = ["office", "store"] }
+
+[rooms]                       # the map shows them in this order
+main = "rooms/workshop"
+store = "rooms/store"
+office = "rooms/office"
+kitchen = "rooms/kitchen"
+bathroom = "rooms/bathroom"
+corridor = "rooms/corridor"
+
+[walls]                       # what covers them
+main = [0, 1, 1, 2, 3, 4, 5, 8]
+same = 0.45                   # how often another room is as the main one
+others = [0, 1, 1, 2, 3, 8, 8]     # else one of these
+accent = 0.65                 # how often one wall of a room differs
+outside = [0, 1, 1, 2, 2, 3]  # and the outer walls: one of these
+
+[floors]
+same = 0.4                    # how often another room is as the main one
+
+[doors]
+big = 0.5                     # how often there is a roll-up door
+inside = 0.3                  # how often there is a door where no room says it
+shapes = [0, 1, 2, 3, 4, 6]   # one of these
+
+[windows]
+main = [1, 2, 2, 2, 3]        # so many walls of the main room have some
+small = 8                     # the one for a small room
+slim = [5, 6, 7]              # where the usual ones do not fit
+
+[roof]
+often = { flat = 0.25, lean = 0.3, gable = 0.45 }
+windows = 0.45                # how often it has some

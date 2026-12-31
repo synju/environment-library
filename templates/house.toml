@@ -1,0 +1,71 @@
+format = 1
+name = "house"
+about = "A single house on a country road."
+seed = "house "
+was = 1
+
+[roads]
+shape = "one road"
+plot = "house"
+plots = 1
+sides = 1
+beyond = 25                   # m of road at each end, after the last plot
+other_side = 10               # m of land on the side without plots
+between = 0.4                 # m between two plots
+half = 3.0                    # m from the middle of the road to its kerb
+kerb = 0.14                   # m, then how wide each strip beside it is
+verge = 2.0
+pavement = 1.6
+plots_from = 7.0              # m from the middle of the road to the plots
+
+[roads.ground]
+road = ["scan", ["asphalt_02", 3.0], { value = 0.8 }]
+kerb = ["scan", ["concrete_wall_008", 2.7], { saturation = 0.2, value = 1.0 }]
+pavement = ["scan", ["yard_slabs", 2.0], { value = 0.8 }]                 # also the way to a gate
+drive = ["scan", ["concrete_floor_worn_001", 3.4], { value = 1.2 }]       # the way to a driveway
+verge = ["scan", ["yard_grass", 1.2], {}]                                 # also all the land around
+
+[roads.lines]                 # in the middle of the road
+of = ["paint", ["road white", [0.62, 0.62, 0.58], 0.7], {}]
+long = 2.0
+wide = 0.1
+every = 5.0
+
+[along.poles]                 # on one side of the road, with wires from one to the next
+model = "Power pole"
+first = [3, 6]                # m from where the plots begin
+every = [24, 28]
+from_kerb = 0.45
+
+[[along.poles.wires]]         # one for each shape of the model, in their order: where wires are tied, [to the side, up] in m
+ties = [[-0.62, 6.28], [-0.22, 6.28], [0.62, 6.28]]
+ahead = 0.11                  # m before the middle of the pole
+
+[[along.poles.wires]]
+ties = [[-0.12, 6.35], [0.12, 5.85]]
+
+[[along.poles.wires]]
+ties = [[-0.5, 6.3], [0.5, 6.3]]
+
+[along.trees]
+model = "Tree"
+variants = [0, 1, 2, 6]       # each road gets two of them
+mostly = 0.8                  # share of the first one
+first = [4, 9]
+every = [10, 16]
+tall = [6.5, 11.5]            # m
+under_wires = [4.2, 5.2]      # m, on the side of the poles
+wide = 1.9                    # they are made wider by this at most
+in_verge = 0.55               # 0: at the kerb, 1: at the pavement
+
+[along.cars]                  # parked
+model = "Car"
+first = [4, 14]
+every = [11, 26]
+from_kerb = 1.12              # m to the middle of the car
+careless = 1.5                # degrees
+windows_shut = 0.55
+quiet = 22                    # m: so near to an end nobody parks
+
+[forest]
+trees = "usual"

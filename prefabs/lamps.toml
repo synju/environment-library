@@ -1,0 +1,18 @@
+format = 1
+name = "Lamps of a room"      # both kinds: which are on depends on the time of day
+
+[[put]]
+set = "bulbs"
+to = "1 + (space > 14 and one_of(0, 0, 1))"
+
+[[put]]
+model = "Strip light"
+rule = "from ceiling"
+many = "max(1, round(space / 13))"
+again = 6                     # another shape if one does not fit
+
+[[put]]
+model = "Bare bulb"
+rule = "from ceiling"
+many = "bulbs"
+again = 6
